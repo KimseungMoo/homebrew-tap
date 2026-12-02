@@ -8,10 +8,11 @@ Homebrew tap for KimseungMoo's macOS apps.
 brew install --cask KimseungMoo/tap/agy-usage
 ```
 
-Or tap first:
+Or tap and trust first:
 
 ```bash
 brew tap KimseungMoo/tap
+brew trust KimseungMoo/tap
 brew install --cask agy-usage
 ```
 
