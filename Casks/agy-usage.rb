@@ -1,6 +1,6 @@
 cask "agy-usage" do
-  version "0.2.4"
-  sha256 "a0e5c4242294aa5c537928da3c09913f18401b7911398613f77f93ef30059169"
+  version "0.2.5"
+  sha256 "3f9b179beb3403b8fbea1a931adc5b19700532f9afb28cd02e34c1c1f1cefe4c"
 
   url "https://github.com/KimseungMoo/agy-usage/releases/download/v#{version}/AgyUsage-macos-universal.dmg"
   name "AgyUsage"
