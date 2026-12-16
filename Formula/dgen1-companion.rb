@@ -5,11 +5,17 @@ class Dgen1Companion < Formula
   sha256 "00721aea0d94de256c108a44ce3e8d39ca68aa96f4d728a37072dd17259eac2d"
   head "https://github.com/KimseungMoo/dgen1-companion.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/KimseungMoo/dgen1-companion/releases/download/v2.0.1"
+    sha256 cellar: :any_skip_relocation, all: "09e429dac4624869d9505095f86f25a4b2e57974b8252dc6d342f1398153f506"
+  end
+
   def install
     libexec.install "dashboard_server.py", "hud.html", "dgen1_status.py"
 
     (bin/"dgen1-companion").write <<~SH
       #!/bin/bash
+      set -euo pipefail
       export PATH="${HOME}/.local/bin:#{HOMEBREW_PREFIX}/bin:/usr/local/bin:/Applications/Orca.app/Contents/Resources/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
       export DGEN1_LAST_STATUS_PATH="${DGEN1_LAST_STATUS_PATH:-#{var}/dgen1-companion/.last_status.json}"
       PYTHON_BIN="$(command -v python3 || echo /usr/bin/python3)"
@@ -18,6 +24,7 @@ class Dgen1Companion < Formula
 
     (bin/"dgen1-status").write <<~SH
       #!/bin/bash
+      set -euo pipefail
       export PATH="#{HOMEBREW_PREFIX}/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
       export DGEN1_LAST_STATUS_PATH="${DGEN1_LAST_STATUS_PATH:-#{var}/dgen1-companion/.last_status.json}"
       PYTHON_BIN="$(command -v python3 || echo /usr/bin/python3)"
