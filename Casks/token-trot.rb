@@ -1,10 +1,10 @@
 cask "token-trot" do
-  version "0.1.0"
-  sha256 "6eaa23011fb101bce2c3c0e95d1909456cc7a89d75e2aefa5d427be3043cf132"
+  version "0.2.0"
+  sha256 "48b3edfb8c7902e91eb19ccf54ab69719a0e3531b30575ffbfe7f908a647853e"
 
   url "https://github.com/KimseungMoo/TokenTrot/releases/download/v#{version}/TokenTrot-macos-universal.zip"
   name "TokenTrot"
-  desc "Menu bar app for tracking local AI token usage"
+  desc "Menu bar app for tracking local AI token usage, history, and alerts"
   homepage "https://github.com/KimseungMoo/TokenTrot"
 
   livecheck do
@@ -16,7 +16,11 @@ cask "token-trot" do
 
   app "TokenTrot.app"
 
-  zap trash: "~/Library/Preferences/local.sunmoo.TokenTrot.plist"
+  zap trash: [
+    "~/Library/Application Support/TokenTrot",
+    "~/Library/Preferences/dev.sunmoo.TokenTrot.plist",
+    "~/Library/Preferences/local.sunmoo.TokenTrot.plist",
+  ]
 
   caveats <<~EOS
     TokenTrot is ad-hoc signed and not notarized. If macOS blocks its first
