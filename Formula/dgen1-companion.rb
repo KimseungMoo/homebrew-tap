@@ -5,23 +5,23 @@ class Dgen1Companion < Formula
   sha256 "00721aea0d94de256c108a44ce3e8d39ca68aa96f4d728a37072dd17259eac2d"
   head "https://github.com/KimseungMoo/dgen1-companion.git", branch: "main"
 
-  depends_on "python@3.13"
-
   def install
     libexec.install "dashboard_server.py", "hud.html", "dgen1_status.py"
 
     (bin/"dgen1-companion").write <<~SH
       #!/bin/bash
-      export PATH="${HOME}/.local/bin:#{HOMEBREW_PREFIX}/bin:/usr/local/bin:/Applications/Orca.app/Contents/Resources/bin:${PATH}"
+      export PATH="${HOME}/.local/bin:#{HOMEBREW_PREFIX}/bin:/usr/local/bin:/Applications/Orca.app/Contents/Resources/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
       export DGEN1_LAST_STATUS_PATH="${DGEN1_LAST_STATUS_PATH:-#{var}/dgen1-companion/.last_status.json}"
-      exec "#{formula_opt_bin("python@3.13")}/python3" "#{libexec}/dashboard_server.py" "$@"
+      PYTHON_BIN="$(command -v python3 || echo /usr/bin/python3)"
+      exec "${PYTHON_BIN}" "#{libexec}/dashboard_server.py" "$@"
     SH
 
     (bin/"dgen1-status").write <<~SH
       #!/bin/bash
-      export PATH="#{HOMEBREW_PREFIX}/bin:/usr/local/bin:${PATH}"
+      export PATH="#{HOMEBREW_PREFIX}/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
       export DGEN1_LAST_STATUS_PATH="${DGEN1_LAST_STATUS_PATH:-#{var}/dgen1-companion/.last_status.json}"
-      exec "#{formula_opt_bin("python@3.13")}/python3" "#{libexec}/dgen1_status.py" "$@"
+      PYTHON_BIN="$(command -v python3 || echo /usr/bin/python3)"
+      exec "${PYTHON_BIN}" "#{libexec}/dgen1_status.py" "$@"
     SH
 
     chmod 0755, [bin/"dgen1-companion", bin/"dgen1-status"]
