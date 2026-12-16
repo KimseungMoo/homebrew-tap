@@ -2,7 +2,7 @@ class HandnoteSheet < Formula
   desc "Local PWA that turns messy handwriting and notes into visual summary sheets"
   homepage "https://github.com/KimseungMoo/handnote-sheet"
   url "https://github.com/KimseungMoo/handnote-sheet/releases/download/v0.1.0/handnote-sheet-0.1.0-dist.tar.gz"
-  sha256 "018e52a3fe057a646a8c618ffa09a0ac8359d2a49092f488278513f8fb59ff56"
+  sha256 "8c099124a8b3d89db5a51834a5fcb3d1a05230a50b95429a69c7de5a898457be"
 
   def install
     libexec.install "local_server.py", "site"
